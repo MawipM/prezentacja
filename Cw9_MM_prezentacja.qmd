@@ -1,0 +1,278 @@
+---
+title: "Prezentacja"
+author: "Maciej Małecki"
+date: "09.12.2025"
+bibliography: references.bib
+execute:
+  echo: true
+format: 
+  revealjs:
+    theme: [default, style/theme.scss]
+    css: style/theme.css
+    html-math-method: mathml
+    margin-left: '3rem'
+    slide-number: true
+    navigation-mode: linear
+    embed-resources: true 
+    toc: false
+    toc-depth: 1
+    toc-title: "Plan przedmiotu"
+    show-slide-number: all
+    pdf-max-pages-per-slide: 1
+    code-block-bg: true
+    highlight-style: arrow
+progress: true
+menu: true
+smaller: true
+scrollable: false
+margin: 0.1
+revealOptions:
+  width: 1280
+  height: 720
+disable-layout: false
+transition: fade
+transition-speed: default
+engine: knitr
+---
+
+# Raportowanie w Quarto: Analiza Aut
+
+
+::: {.callout-tip}
+Quarto to idealne narzędzie do przedstawiania wyników badań rynkowych i analiz technicznych w oparciu o Markdown oraz języki R, Python i Julia.
+:::
+
+
+# Czym jest ten dokument?
+
+
+- Następca klasycznych raportów  
+- Obsługuje dane z R (np. `mtcars`) oraz Pythona  
+- Umożliwia tworzenie prezentacji o motoryzacji  
+- Pliki mają rozszerzenie `.qmd`
+
+# Struktura pliku `.qmd`
+
+Każdy dokument składa się z:
+
+1. **Nagłówka YAML** (konfiguracja) 
+2. **Opisów aut** (tekst)
+3. **Analizy parametrów** (kod R)
+
+Przykład:
+
+```
+---
+title: "Moja prezentacja"
+format: revealjs
+---
+
+# Slajd 1
+To jest slajd.
+```
+
+
+
+# Komunikaty w raporcie
+
+::: callout-note 
+### Dane historyczne
+Dane pochodzą z magazynu Motor Trend z 1974 roku (szara ramka).
+:::
+
+Tak wygląda z polskim napisem:
+
+::: {.callout-note title="Specyfikacja"}
+Silniki V8 mają wyższe spalanie (szara ramka).
+:::
+
+::: callout-tip
+### Wskazówka
+Sprawdź ciśnienie w oponach przed testem (zielona ramka).
+:::
+
+::: callout-important
+### Ważne
+Jednostki to mile na galon (MPG) (czerwona ramka).
+:::
+
+# Ostrzeżenia techniczne
+
+::: callout-warning
+### Uwaga
+Niektóre modele mogą nie posiadać danych o skrzyni biegów (żółta ramka).
+:::
+
+::: callout-caution
+### Ryzyko
+Jazda próbna bez ubezpieczenia jest zabroniona (pomaranczowa ramka).
+:::
+
+
+# Zestawienia modeli
+
+# Tabele
+
+## Tabela w Markdown
+```         
+:::
+
+:::{.column width="50%"}
+Pierwszy nagłówek  | Drugi nagłówek
+------------------ | -------------
+komórka z treścią  | komórka z treścią
+komórka z treścią  | komórka z treścią
+:::
+:::
+
+
+
+## Tabela z R
+
+````{r}
+# Usunięto nadmiarowy nawias zamykający
+knitr::kable(head(mtcars), caption = "Zbiór danych mtcars")
+````
+
+
+## Tabele z `kableExtra` 
+
+```{r, eval = TRUE, message=F}
+library(kableExtra)
+mtcars[1:4, 1:6] %>% 
+  kbl(caption = "Szczegółowe parametry silników") %>%
+  kable_classic(full_width = F, html_font = "Palatino")
+```
+
+
+```{r}
+kable(mtcars[1:4, 1:6]) %>% 
+  kable_paper(c("striped", "hover"), full_width = F)
+```
+
+
+# Wykresy
+
+````{r}
+# Zależność prędkości od drogi hamowania
+plot(cars, main = "Hamowanie", xlab = "Prędkość", ylab = "Dystans")
+````
+
+
+## Wykres ggplot2
+
+````{r}
+library(ggplot2)
+
+ggplot(mtcars, aes(wt, mpg, color =  (cyl))) +
+  geom_point(size = 3) +
+  labs(x = "Waga (1000 lbs)", y = "Spalanie (MPG)", color = "Cylindry") +
+  theme_minimal()
+````
+
+
+
+# Wykres interaktywny (Plotly)
+
+````{r}
+library(plotly)
+
+plot_ly(mtcars,
+        x = ~hp,
+        y = ~mpg,
+        type = "scatter",
+        mode = "markers",
+        color = ~factor(am),
+        colors = c("orange", "blue")) %>%
+  layout(xaxis = list(title = "Moc (HP)"), yaxis = list(title = "Spalanie"))
+````
+
+
+
+# Obrazy i rysunki
+
+## Wstawienie obrazu
+
+
+::: columns
+:::{.column width="50%"}
+```         
+![logo](fig/pingwiny.png){fig-cap="Przykładowy rysunek" width=70%}
+```
+:::
+
+:::{.column width="50%"}
+![logo](fig/pingwiny.png){fig-cap="Przykładowy rysunek" width=70%}
+:::
+:::
+
+
+# Kod w środku tekstu
+
+-   Kod w środku tekstu umieszcza się za pomocą komendy `` `r ` ``.
+-   Może to być przydatne, jeśli w tekście mają być umieszczone właściwości występujące w danych
+
+
+Przykład dotyczący diamentów zawierał fragment:
+Średnia długość działki: `` `r "\u0060r mean(iris$Sepal.Length) \u0060"` ``
+
+Gdy ten plik zostanie skompilowany w miejscach chunk'ów pojawią się konkretne liczby:
+
+*Średnia długość działki: 5.843333 cm.*
+
+
+
+# Bibliografia
+
+Aby korzystać z bibliografii:
+
+1. Utwórz plik `references.bib`  
+2. Dodaj do YAML:
+
+
+**bibliography: references.bib**
+
+
+Zestaw pozycji literaturowych jest czystym plikiem z rozszerzeniem *\*.bib*, który zawiera pozycje w postaci:
+
+```         
+@Book{clarkson2005,
+  author = {Jeremy Clarkson},
+  title = {I Know You Got Soul},
+  publisher = {Michael Joseph},
+  year = {2005},
+  isbn = {978-0718147291},
+  note = {O maszynach, które mają duszę},
+}
+```
+
+*Przykład, jak cytować:*
+
+**Zapis:** 
+
+Według \@clarkson2005, auta maja dusze.
+
+**Pokaże w prezentacji:**
+
+Według @clarkson2005, auta maja dusze.
+
+---
+
+# Layout slajdów
+
+## Dwie kolumny
+
+![](fig\Mcqueen.png)
+
+::: columns
+::: column
+Lewa część slajdu
+ABCDEFGH
+:::
+
+::: column
+Prawa część slajdu
+01234567
+:::
+:::
+---
